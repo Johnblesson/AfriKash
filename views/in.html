@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AfriKash — Mini Micro-Loans for Africa</title>
+  <meta name="description" content="AfriKash — fast, fair, and local micro-loans for individuals and small businesses across Africa." />
+  <meta name="author" content="AfriKash" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<style>
+/* Desktop layout keeps nav visible */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+/* Hide mobile menu toggle on desktop */
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* Mobile view */
+@media (max-width: 640px) {
+  .mobile-menu-toggle {
+    display: inline-block;
+  }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--card);
+    padding: 12px;
+    border-radius: 12px;
+    position: absolute;
+    top: 70px; /* just below header */
+    right: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    width: 200px;
+  }
+
+  .mobile-nav.show {
+    display: flex;
+  }
+}
+</style>
+<body>
+  <div class="wrap">
+
+    <!-- NAV -->
+    <!-- <header class="nav">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true">
+        
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <rect x="0" y="0" width="64" height="64" rx="12" fill="url(#g)"/>
+            <path d="M20 42c-4-9 2-19 13-22 7-2 16 0 19 6-7-2-14 1-18 6-5 7-1 14-14 10z" fill="white" opacity="0.95"/>
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#00b894"/>
+                <stop offset="1" stop-color="#2d9cdb"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <div class="title">AfriKash</div>
+          <div class="tag">Mini-loans • Fast • Fair</div>
+        </div>
+      </a>
+
+      <nav class="controls" aria-label="Primary">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="btn secondary" href="/login">Login</a>
+        <button class="btn secondary" id="themeToggle">🌙</button>
+       <a class="btn" href="/loan-form">Get a Loan</a>
+      </nav>
+    </header> -->
+
+    <!-- NAV -->
+    <header class="nav">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <rect x="0" y="0" width="64" height="64" rx="12" fill="url(#g)"/>
+            <path d="M20 42c-4-9 2-19 13-22 7-2 16 0 19 6-7-2-14 1-18 6-5 7-1 14-14 10z" fill="white" opacity="0.95"/>
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#00b894"/>
+                <stop offset="1" stop-color="#2d9cdb"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <div class="title">AfriKash</div>
+          <div class="tag">Mini-loans • Fast • Fair</div>
+        </div>
+      </a>
+
+      <!-- Hamburger Icon -->
+      <button class="btn secondary mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+
+      <!-- Navigation Links -->
+      <nav class="controls mobile-nav" aria-label="Primary">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="btn secondary" href="/login">Login</a>
+        <button class="btn secondary" id="themeToggle">🌙</button>
+        <a class="btn" href="/loan-form">Get a Loan</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="shapes" aria-hidden="true"></div>
+
+        <span class="hero-eyebrow">Instant micro-loans</span>
+
+        <h1 class="lead" id="hero-heading">Affordable micro-loans for entrepreneurs & households across Africa</h1>
+        <p class="lead-desc">AfriKash enables instant microcredit to help you bridge cashflow gaps, buy inputs, or scale a small business — with clear terms and local support.</p>
+
+        <div class="quick-cards" aria-hidden="true">
+          <div class="quick">
+            <div class="k">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17 9a5 5 0 0 0-10 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Fast approval</div>
+              <div class="muted" style="font-size:13px">Decision in minutes</div>
+            </div>
+          </div>
+
+          <div class="quick">
+            <div class="k">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l7 4v6c0 6-7 10-7 10s-7-4-7-10V6l7-4z" stroke="#fff" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Transparent fees</div>
+              <div class="muted" style="font-size:13px">No hidden costs</div>
+            </div>
+          </div>
+
+          <div class="quick">
+            <div class="k">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle r="2" cx="7" cy="7" stroke="#fff"/>
+                <circle r="2" cx="17" cy="7" stroke="#fff"/>
+                <path d="M7 9v6" stroke="#fff"/>
+                <path d="M17 9v6" stroke="#fff"/>
+                <path d="M7 15h10" stroke="#fff"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Local partners</div>
+              <div class="muted" style="font-size:13px">In your community</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px; display:flex; gap:12px; align-items:center;">
+          <a href="/loan-form" target="_blank" class="btn">Apply Now</a>
+          <a class="nav-link" href="#how">How it works →</a>
+        </div>
+
+        <div class="features" style="margin-top:18px">
+          <div class="feature">
+            <div class="f-title">Small amounts, big impact</div>
+            <div class="f-desc">Borrow small — repay on schedules that match your income cycle.</div>
+          </div>
+          <div class="feature">
+            <div class="f-title">Flexible terms</div>
+            <div class="f-desc">Daily, weekly or monthly repayment plans tailored to you.</div>
+          </div>
+          <div class="feature">
+            <div class="f-title">Safe and compliant</div>
+            <div class="f-desc">We protect your data and follow regional regulations.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Quick apply">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:700">Quick Loan Application</div>
+            <div class="small-note muted">Apply via our secure external form</div>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">Instant • Secure</div>
+        </div>
+
+        <!-- External form link only -->
+        <div style="margin-top:22px; display:flex; flex-direction:column; gap:12px;">
+          <a href="/loan-form" target="_blank" class="btn">Apply Now</a>
+          <a class="nav-link" href="#how">How it works →</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT / HOW -->
+    <section id="about" class="about" aria-labelledby="about-h">
+      <div class="card-ghost">
+        <h3 id="about-h">About AfriKash</h3>
+        <p class="muted">AfriKash offers a modern micro-lending platform built for African markets. We combine fast credit decisioning, transparent pricing and local distribution partners to deliver small loans to individuals and micro-businesses. Our mission is to unlock opportunities by bridging short-term finance gaps responsibly.</p>
+
+        <div style="margin-top:16px" class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <div style="font-weight:700">Apply in minutes</div>
+              <div class="muted">Fill a short application on mobile or web.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <div style="font-weight:700">Fast decision</div>
+              <div class="muted">Automated scoring gives quick outcomes.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <div style="font-weight:700">Receive funds</div>
+              <div class="muted">Get cash to your mobile wallet or local pickup point.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-ghost">
+        <h3 id="how">How it works</h3>
+        <ol class="muted" style="padding-left:18px">
+          <li>Sign up and verify phone identity.</li>
+          <li>Complete a short application and select a loan amount.</li>
+          <li>Review and accept the repayment schedule.</li>
+          <li>Receive funds and repay via mobile money or bank transfer.</li>
+        </ol>
+        <div style="margin-top:12px" class="muted">We aim for fairness: clear fees and flexible schedules matched to seasonal incomes.</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <h3>Frequently asked questions</h3>
+      <div class="faq-item" data-open>
+        <h4>Who is eligible?</h4>
+        <p>Adults 18+ with a verifiable phone number and local ID are eligible. Eligibility may vary by country.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How fast will I receive funds?</h4>
+        <p>Decisions are usually instant. Payouts take minutes to a few hours depending on the payout method.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What are the fees?</h4>
+        <p>Fees are transparent: you’ll see the exact repayment amount before accepting the loan. No hidden charges.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small">© <strong>AfriKash</strong> — Built for African entrepreneurs</div>
+      <div class="small muted">Terms • Privacy • Support</div>
+    </footer>
+  </div>
+
+  <!-- LOGIN / SIGNUP MODALS -->
+  <!-- <div id="modalLogin" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="loginTitle">
+    <div class="modal-card" role="document">
+      <button style="float:right;background:none;border:none;color:var(--muted);font-weight:700" aria-label="Close" onclick="closeModal('modalLogin')">✕</button>
+      <h3 id="loginTitle">Login to AfriKash</h3>
+      <p class="muted">Access your account to manage loans and repayments.</p>
+      <form id="loginForm" onsubmit="event.preventDefault(); fakeLogin()">
+        <div style="margin-top:12px">
+          <label>Email or phone</label>
+          <input required type="text" name="user" placeholder="you@example.com or +232..." />
+        </div>
+        <div style="margin-top:12px">
+          <label>Password</label>
+          <input required type="password" name="pass" placeholder="••••••••" />
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn" type="submit">Login</button>
+          <button class="btn secondary" type="button" onclick="closeModal('modalLogin')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div> -->
+
+  <!-- <div id="modalSignup" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="signupTitle">
+    <div class="modal-card" role="document">
+      <button style="float:right;background:none;border:none;color:var(--muted);font-weight:700" aria-label="Close" onclick="closeModal('modalSignup')">✕</button>
+      <h3 id="signupTitle">Start an application</h3>
+      <p class="muted">We'll guide you through a simple application process.</p>
+      <form id="signupForm" onsubmit="event.preventDefault(); fakeSignup()">
+        <div class="grid-two" style="margin-top:12px">
+          <div><label>Full name</label><input required name="fullname" type="text" placeholder="Jane Doe"></div>
+          <div><label>Phone number</label><input required name="phone" type="tel" placeholder="+232..."></div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Country / Town</label>
+          <input required name="city" type="text" placeholder="Freetown">
+        </div>
+        <div class="grid-two" style="margin-top:12px">
+          <div><label>Desired amount</label><input required name="amount" type="number" placeholder="e.g. 200000"></div>
+          <div><label>Term</label><select name="term"><option>14 days</option><option>30 days</option></select></div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn" type="submit">Continue</button>
+          <button class="btn secondary" type="button" onclick="closeModal('modalSignup')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div> -->
+
+  <script src="js/script.js"></script>
+  <script>
+  const mobileToggle = document.querySelector('.mobile-menu-toggle');
+  const mobileNav = document.querySelector('.mobile-nav');
+
+  // Toggle menu dropdown
+  mobileToggle.addEventListener('click', () => {
+    mobileNav.classList.toggle('show');
+  });
+
+  // Optional: hide menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!mobileNav.contains(e.target) && !mobileToggle.contains(e.target)) {
+      mobileNav.classList.remove('show');
+    }
+  });
+</script>
+</body>
+</html>
