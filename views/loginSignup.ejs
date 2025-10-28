@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfriKash — Login & Signup</title>
+<style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#98a0b3;
+  --accent:#00b894;
+  --accent-2:#2d9cdb;
+  --radius:14px;
+  --transition:250ms ease;
+  color-scheme: dark;
+}
+body {
+  margin:0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+.container {
+  background: var(--card);
+  padding: 32px;
+  border-radius: var(--radius);
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  gap: 10px;
+}
+.logo a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+.logo img {
+  width: 50%;
+  height: auto;
+  border-radius: 12px;
+  transition: transform var(--transition);
+}
+.logo img:hover {
+  transform: scale(1.05);
+}
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: var(--transition);
+}
+.input-group {
+  position: relative;
+}
+input, select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: #fff;
+  outline: none;
+  width: 100%;
+  transition: var(--transition);
+}
+input:focus, select:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 4px 12px rgba(45,156,219,0.3);
+}
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--muted);
+}
+button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #042026;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+button:hover {
+  transform: translateY(-2px);
+}
+.toggle-link {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.hidden {
+  display: none;
+}
+@media (max-width: 480px){
+  .container{
+    padding: 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Logo -->
+  <div class="logo">
+    <a href="/">
+      <img src="images/AfriKash.png" alt="AfriKash Logo">
+    </a>
+  </div>
+
+  <!-- Login Form -->
+  <form id="loginForm">
+    <h2>Login</h2>
+    <input type="text" name="user" placeholder="Email or Phone" required>
+    <div class="input-group">
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <span class="eye-icon" onclick="togglePassword('loginPassword', this)">👁️</span>
+    </div>
+    <button type="submit">Login</button>
+    <div class="toggle-link" id="showSignup">Don't have an account? Sign Up</div>
+  </form>
+
+  <!-- Signup Form -->
+  <form id="signupForm" class="hidden">
+    <h2>Sign Up</h2>
+    <input type="text" name="fullname" placeholder="Full Name" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <input type="text" name="city" placeholder="City / Town" required>
+    <div class="input-group">
+      <input type="password" id="signupPassword" placeholder="Password" required>
+      <span class="eye-icon" onclick="togglePassword('signupPassword', this)">👁️</span>
+    </div>
+    <button type="submit">Sign Up</button>
+    <div class="toggle-link" id="showLogin">Already have an account? Login</div>
+  </form>
+</div>
+
+<script>
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+const showSignup = document.getElementById('showSignup');
+const showLogin = document.getElementById('showLogin');
+
+// Toggle between forms
+showSignup.addEventListener('click', () => {
+  loginForm.classList.add('hidden');
+  signupForm.classList.remove('hidden');
+});
+
+showLogin.addEventListener('click', () => {
+  signupForm.classList.add('hidden');
+  loginForm.classList.remove('hidden');
+});
+
+// Show/hide password
+function togglePassword(id, icon){
+  const input = document.getElementById(id);
+  if(input.type === "password"){
+    input.type = "text";
+    icon.textContent = "🙈";
+  } else {
+    input.type = "password";
+    icon.textContent = "👁️";
+  }
+}
+
+// Demo form submit
+loginForm.addEventListener('submit', e => {
+  e.preventDefault();
+  alert('Logged in successfully (demo)');
+});
+signupForm.addEventListener('submit', e => {
+  e.preventDefault();
+  alert('Account created successfully (demo)');
+});
+</script>
+
+</body>
+</html>

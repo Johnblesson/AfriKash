@@ -106,12 +106,17 @@ io.on('connection', (socket) => {
 
 // Get home
 app.get('/', (req, res) => {
-  res.render('index');
+  res.render('guestIndex');
 });
 
 // Get home
 app.get('/loan-form', (req, res) => {
   res.render('loan-form');
+});
+
+// Get home
+app.get('/login', (req, res) => {
+  res.render('loginSignup');
 });
 
 // Routes

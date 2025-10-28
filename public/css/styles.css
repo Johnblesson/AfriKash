@@ -256,45 +256,36 @@
     .center{display:flex;align-items:center;gap:10px}
 
 
+  /* Navigation (simplified for all screens) */
+nav.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 
-    
-/* MOBILE MENU */
+/* Buttons and links adjust nicely */
+nav.controls a.nav-link,
+nav.controls button {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* Mobile view adjustments */
 @media (max-width: 640px) {
-  /* Header flex adjustments */
-  header.nav .brand {
-    display: flex;
-    align-items: center;
-    justify-content: space-between; /* brand on left, hamburger on right */
-    width: 100%;
-  }
-
-  /* Show hamburger icon */
-  .mobile-menu-toggle {
-    display: inline-flex;
-    font-size: 24px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--muted);
-  }
-
-  /* Hide nav by default on mobile */
   nav.controls {
-    display: none;
-    flex-direction: column;
-    gap: 12px;
-    position: absolute;
-    top: 70px; /* below header */
-    right: 16px;
-    background: var(--card);
-    padding: 12px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    z-index: 1000;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
   }
 
-  /* Show nav when active */
-  nav.controls.active {
-    display: flex;
+  nav.controls a.nav-link,
+  nav.controls button {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+
+  /* Hide hamburger since we don’t use dropdowns */
+  .mobile-menu-toggle {
+    display: none !important;
   }
 }
