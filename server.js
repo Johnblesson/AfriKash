@@ -11,11 +11,11 @@ import session from 'express-session';
 import flash from 'connect-flash';
 import cookieParser from 'cookie-parser';
 import methodOverride from 'method-override';
-// import passport from './server/passport/passport-config.js';
-// import connectDB from './server/database/connection.js';
+import passport from './server/passport/passport-config.js';
+import connectDB from './server/database/connection.js';
 // import viewRoutes from "./server/routes/viewRoutes.js";
-// import authRoutes from "./server/routes/auth.js";
-// import homepageRoutes from "./server/routes/homepage.js";
+import authRoutes from "./server/routes/auth.js";
+import homepageRoutes from "./server/routes/homepage.js";
 // import profileRoutes from "./server/routes/profile.js";
 // import productsRoutes from "./server/routes/products.js";
 // import applyRoute from "./server/routes/apply.js";
@@ -36,7 +36,7 @@ const server = http.createServer(app); // Create HTTP server
 const io = new Server(server); // Create Socket.io server
 
 dotenv.config(); // Configure dotenv to use environment variables
-// connectDB(); // Connect to the database
+connectDB(); // Connect to the database
 app.use(express.json()); // Parse JSON bodies
 app.use(cookieParser()); // Use cookie-parser
 app.use(flash()); // Use connect-flash
@@ -104,25 +104,12 @@ io.on('connection', (socket) => {
   });
 });
 
-// Get home
-app.get('/', (req, res) => {
-  res.render('guestIndex');
-});
 
-// Get home
-app.get('/loan-form', (req, res) => {
-  res.render('loan-form');
-});
-
-// Get home
-app.get('/login', (req, res) => {
-  res.render('loginSignup');
-});
 
 // Routes
 // app.use(viewRoutes); // Use viewRoutes
-// app.use(authRoutes); // Use authRoutes
-// app.use(homepageRoutes); // Use homepageRoutes
+app.use(authRoutes); // Use authRoutes
+app.use(homepageRoutes); // Use homepageRoutes
 // app.use(profileRoutes); // Use profileRoutes
 // app.use(productsRoutes); // Use productsRoutes
 // app.use(applyRoute); // Use applyRoute

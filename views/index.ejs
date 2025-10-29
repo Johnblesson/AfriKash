@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AfriKash — Mini Micro-Loans for Africa</title>
+  <meta name="description" content="AfriKash — fast, fair, and local micro-loans for individuals and small businesses across Africa." />
+  <meta name="author" content="AfriKash" />
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Google Fonts (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<style>
+
+</style>
+<body>
+  <div class="wrap">
+
+    <!-- NAV -->
+    <header class="nav">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true">
+          <!-- inline svg logo -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <rect x="0" y="0" width="64" height="64" rx="12" fill="url(#g)"/>
+            <path d="M20 42c-4-9 2-19 13-22 7-2 16 0 19 6-7-2-14 1-18 6-5 7-1 14-14 10z" fill="white" opacity="0.95"/>
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#00b894"/>
+                <stop offset="1" stop-color="#2d9cdb"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <div class="title">AfriKash</div>
+          <div class="tag">Mini-loans • Fast • Fair</div>
+        </div>
+      </a>
+
+      <nav class="controls" aria-label="Primary">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <button class="btn secondary" id="openLoginSignup">Logout</button>
+        <button class="btn secondary" id="themeToggle">🌙</button>
+        <button class="btn" id="openSignup">Get a Loan</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="shapes" aria-hidden="true"></div>
+
+        <span class="hero-eyebrow">Instant micro-loans</span>
+
+        <h1 class="lead" id="hero-heading">Affordable micro-loans for entrepreneurs & households across Africa</h1>
+        <p class="lead-desc">AfriKash enables instant microcredit to help you bridge cashflow gaps, buy inputs, or scale a small business — with clear terms and local support.</p>
+
+        <div class="quick-cards" aria-hidden="true">
+          <div class="quick">
+            <div class="k">
+              <!-- money icon -->
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 9a5 5 0 0 0-10 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Fast approval</div>
+              <div class="muted" style="font-size:13px">Decision in minutes</div>
+            </div>
+          </div>
+
+          <div class="quick">
+            <div class="k">
+              <!-- shield -->
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 4v6c0 6-7 10-7 10s-7-4-7-10V6l7-4z" stroke="#fff" stroke-width="1.2"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Transparent fees</div>
+              <div class="muted" style="font-size:13px">No hidden costs</div>
+            </div>
+          </div>
+
+          <div class="quick">
+            <div class="k">
+              <!-- network -->
+              <svg viewBox="0 0 24 24" fill="none"><circle r="2" cx="7" cy="7" stroke="#fff"/><circle r="2" cx="17" cy="7" stroke="#fff"/><path d="M7 9v6" stroke="#fff"/><path d="M17 9v6" stroke="#fff"/><path d="M7 15h10" stroke="#fff"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Local partners</div>
+              <div class="muted" style="font-size:13px">In your community</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px; display:flex; gap:12px; align-items:center;">
+          <!-- <button class="btn" id="ctaLoan">Apply Now</button> -->
+           <button class="btn" id="ctaLoan">Apply Now</button>
+          <a class="nav-link" href="#how">How it works →</a>
+        </div>
+
+        <div class="features" style="margin-top:18px">
+          <div class="feature">
+            <div class="f-title">Small amounts, big impact</div>
+            <div class="f-desc">Borrow small — repay on schedules that match your income cycle.</div>
+          </div>
+          <div class="feature">
+            <div class="f-title">Flexible terms</div>
+            <div class="f-desc">Daily, weekly or monthly repayment plans tailored to you.</div>
+          </div>
+          <div class="feature">
+            <div class="f-title">Safe and compliant</div>
+            <div class="f-desc">We protect your data and follow regional regulations.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Quick apply">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:700">Quick Loan Calculator</div>
+            <div class="small-note muted">Estimate what you'd pay back</div>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">Instant • Secure</div>
+        </div>
+
+        <form class="loan-surface" id="quickLoan">
+          <div class="grid-two">
+            <div>
+              <label for="amount">Loan Amount (SLL)</label>
+              <input id="amount" name="amount" type="number" min="1000" placeholder="e.g. 500000" required />
+            </div>
+            <div>
+              <label for="term">Term</label>
+              <select id="term" name="term" required>
+                <option value="7">7 days</option>
+                <option value="14">14 days</option>
+                <option value="30">30 days</option>
+                <option value="60">60 days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div>
+              <label for="purpose">Purpose</label>
+              <select id="purpose" name="purpose">
+                <option>Working capital</option>
+                <option>Inputs & supplies</option>
+                <option>School fees</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="location">Location</label>
+              <input id="location" name="location" type="text" placeholder="City / Town" />
+            </div>
+          </div>
+
+          <div class="small-note" id="estimate">Estimated repayment: <span style="font-weight:700">—</span></div>
+
+          <div class="loan-cta">
+            <button class="btn" type="button" id="calcBtn">Estimate</button>
+            <button class="btn secondary" type="button" id="ctaLoan">Start Application</button>
+          </div>
+        </form>
+      </aside>
+    </section>
+
+    <!-- ABOUT / HOW -->
+    <section id="about" class="about" aria-labelledby="about-h">
+      <div class="card-ghost">
+        <h3 id="about-h">About AfriKash</h3>
+        <p class="muted">AfriKash offers a modern micro-lending platform built for African markets. We combine fast credit decisioning, transparent pricing and local distribution partners to deliver small loans to individuals and micro-businesses. Our mission is to unlock opportunities by bridging short-term finance gaps responsibly.</p>
+
+        <div style="margin-top:16px" class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <div style="font-weight:700">Apply in minutes</div>
+              <div class="muted">Fill a short application on mobile or web.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <div style="font-weight:700">Fast decision</div>
+              <div class="muted">Automated scoring gives quick outcomes.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <div style="font-weight:700">Receive funds</div>
+              <div class="muted">Get cash to your mobile wallet or local pickup point.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-ghost">
+      <h3 id="how">How it works</h3>
+      <ol class="muted" style="padding-left:18px">
+        <li>Sign up and verify your phone identity.</li>
+        <li>Complete your KYC (Know Your Customer) verification for security and compliance.</li>
+        <li>Fill out a short loan application and select your desired loan amount.</li>
+        <li>Review and accept the repayment schedule.</li>
+        <li>Receive funds instantly and repay via mobile money or bank transfer.</li>
+      </ol>
+      <div style="margin-top:12px" class="muted">
+        We aim for fairness — clear fees, transparent terms, and flexible schedules aligned with your income flow.
+      </div>
+    </div>
+
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <h3>Frequently asked questions</h3>
+      <div class="faq-item" data-open>
+        <h4>Who is eligible?</h4>
+        <p>Adults 18+ with a verifiable phone number and local ID are eligible. Eligibility may vary by country.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How fast will I receive funds?</h4>
+        <p>Decisions are usually instant. Payouts take minutes to a few hours depending on the payout method.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What are the fees?</h4>
+        <p>Fees are transparent: you’ll see the exact repayment amount before accepting the loan. No hidden charges.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small">© <strong>AfriKash</strong> — Built for African entrepreneurs</div>
+      <div class="small muted">Terms • Privacy • Support</div>
+    </footer>
+  </div>
+ <script src="js/script.js"></script>
+  <script>
+document.getElementById('ctaLoan').addEventListener('click', function() {
+  window.location.href ='/loan-form';
+});
+
+
+document.getElementById('openSignup').addEventListener('click', function() {
+  window.location.href = '/loan-form'; // Replace with your actual loan form URL
+});
+
+document.getElementById('openLoginSignup').addEventListener('click', function() {
+  window.location.href = '/login'; // Replace with your actual loan form URL
+});
+</script>
+
+
+
+</body>
+</html>

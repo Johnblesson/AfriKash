@@ -58,13 +58,6 @@ body {
 .logo img:hover {
   transform: scale(1.05);
 }
-.logo h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  background: linear-gradient(90deg,var(--accent),var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 h2 {
   margin-top: 0;
   margin-bottom: 16px;
@@ -125,6 +118,35 @@ button:hover {
 .hidden {
   display: none;
 }
+
+/* --- Photo Upload --- */
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.upload-section label {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #042026;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.upload-section label:hover {
+  transform: scale(1.05);
+}
+#photoPreview {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-2);
+  display: none;
+}
 @media (max-width: 480px){
   .container{
     padding: 24px;
@@ -143,11 +165,11 @@ button:hover {
   </div>
 
   <!-- Login Form -->
-  <form id="loginForm">
+  <form action="/login" method="post" id="loginForm">
     <h2>Login</h2>
-    <input type="text" name="user" placeholder="Email or Phone" required>
+    <input type="text" name="username" placeholder="Username" required>
     <div class="input-group">
-      <input type="password" id="loginPassword" placeholder="Password" required>
+      <input type="password" id="loginPassword" name="password" placeholder="Password" required>
       <span class="eye-icon" onclick="togglePassword('loginPassword', this)">👁️</span>
     </div>
     <button type="submit">Login</button>
@@ -155,15 +177,26 @@ button:hover {
   </form>
 
   <!-- Signup Form -->
-  <form id="signupForm" class="hidden">
+  <form action="/signup" method="post" enctype="multipart/form-data" id="signupForm" class="hidden">
     <h2>Sign Up</h2>
     <input type="text" name="fullname" placeholder="Full Name" required>
+    <input type="text" name="username" placeholder="Username" required>
     <input type="tel" name="phone" placeholder="Phone Number" required>
     <input type="text" name="city" placeholder="City / Town" required>
-    <div class="input-group">
-      <input type="password" id="signupPassword" placeholder="Password" required>
+
+     <div class="input-group">
+      <input type="password" id="signupPassword" name="password" placeholder="Password" required>
       <span class="eye-icon" onclick="togglePassword('signupPassword', this)">👁️</span>
     </div>
+
+    <!-- Upload Photo Section -->
+    <div class="upload-section">
+      <img id="photoPreview" alt="Preview">
+      <label for="photoInput">📷 Upload Profile Photo</label>
+      <input type="file" id="photoInput" name="photo" accept="image/*" style="display:none;" required>
+    </div>
+
+   
     <button type="submit">Sign Up</button>
     <div class="toggle-link" id="showLogin">Already have an account? Login</div>
   </form>
@@ -180,7 +213,6 @@ showSignup.addEventListener('click', () => {
   loginForm.classList.add('hidden');
   signupForm.classList.remove('hidden');
 });
-
 showLogin.addEventListener('click', () => {
   signupForm.classList.add('hidden');
   loginForm.classList.remove('hidden');
@@ -197,6 +229,24 @@ function togglePassword(id, icon){
     icon.textContent = "👁️";
   }
 }
+
+// Preview uploaded photo
+const photoInput = document.getElementById('photoInput');
+const photoPreview = document.getElementById('photoPreview');
+
+photoInput.addEventListener('change', () => {
+  const file = photoInput.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      photoPreview.src = e.target.result;
+      photoPreview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  } else {
+    photoPreview.style.display = 'none';
+  }
+});
 
 // Demo form submit
 loginForm.addEventListener('submit', e => {

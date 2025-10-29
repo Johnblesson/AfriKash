@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Phone - AfriKash</title>
+  <style>
+    body { background: #0f1724; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    form { background: #0b1220; padding: 2em; border-radius: 10px; width: 300px; text-align: center; }
+    input { padding: 10px; width: 80%; border-radius: 8px; border: none; margin-bottom: 10px; }
+    button { padding: 10px 20px; background: #00b894; border: none; color: black; font-weight: bold; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <form action="/verify-otp" method="POST">
+    <h3>Verify Your Phone</h3>
+    <p>We sent an OTP to <b><%= phone %></b></p>
+    <input type="text" name="otp" placeholder="Enter OTP" required />
+    <button type="submit">Verify</button>
+    <% if (error) { %><p style="color:red;"><%= error %></p><% } %>
+  </form>
+</body>
+</html>
